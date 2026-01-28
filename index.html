@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 2026 AI Content Kill List | Melchior Sorg</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #e8e8e8;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .eyebrow {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #888;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #ffffff 0%, #a8a8a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #999;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4a90e2, #6b5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Kill List Preview */
+        .kill-list-preview {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 50px;
+            margin: 80px 0;
+        }
+
+        .kill-list-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .kill-list-header h2 {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .kill-list-header p {
+            color: #888;
+            font-size: 16px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .kill-item {
+            display: flex;
+            align-items: start;
+            padding: 30px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .kill-item:last-child {
+            border-bottom: none;
+        }
+
+        .kill-icon {
+            font-size: 28px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .kill-content h4 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .kill-example {
+            background: rgba(255, 0, 0, 0.05);
+            border-left: 3px solid #ff4444;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 4px;
+            font-style: italic;
+            color: #ff8888;
+        }
+
+        .kill-why {
+            color: #888;
+            font-size: 14px;
+            margin: 12px 0;
+        }
+
+        .kill-fix {
+            background: rgba(0, 255, 0, 0.05);
+            border-left: 3px solid #44ff44;
+            padding: 12px 16px;
+            border-radius: 4px;
+            color: #88ff88;
+            font-size: 14px;
+        }
+
+        /* Prompt Access Section */
+        .prompt-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 60px 50px;
+            margin: 80px 0;
+        }
+
+        .prompt-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .prompt-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .prompt-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 30px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4a90e2, #6b5ce7);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+        }
+
+        .copy-button.copied {
+            background: linear-gradient(135deg, #44ff44, #22dd22);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #4a90e2, #6b5ce7);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.3);
+        }
+
+        .microcopy {
+            font-size: 14px;
+            color: #666;
+            margin-top: 24px;
+        }
+
+        /* Bridge Section */
+        .bridge-section {
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.05), rgba(107, 92, 231, 0.05));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 60px 50px;
+            margin: 80px 0;
+        }
+
+        .bridge-section h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .bridge-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .bridge-content p {
+            color: #aaa;
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .bridge-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Secondary CTA Section */
+        .secondary-cta {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 60px 50px;
+            margin: 80px 0;
+            text-align: center;
+        }
+
+        .secondary-cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .secondary-cta p {
+            color: #999;
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            color: #555;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .kill-list-preview,
+            .prompt-section,
+            .bridge-section,
+            .secondary-cta {
+                padding: 30px 20px;
+            }
+
+            .prompt-section h2,
+            .bridge-section h2,
+            .secondary-cta h2 {
+                font-size: 28px;
+            }
+
+            .prompt-section p,
+            .bridge-content p,
+            .secondary-cta p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="eyebrow">Melchior Sorg // Revenue Architecture 2026</div>
+            <h1>THE 2026 AI CONTENT KILL LIST</h1>
+            <p class="subtitle">
+                Eliminiere die 20 Marker, die deinen Content nach KI aussehen lassen. 
+                Ersetze Floskeln durch Human-Signals, die Vertrauen aufbauen.
+            </p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats fade-in-up">
+            <div class="stat">
+                <div class="stat-number">1.2s</div>
+                <div class="stat-label">So schnell erkennt das Gehirn ein Muster</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">90%</div>
+                <div class="stat-label">Posts werden als „AI-Slop" ignoriert</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">20</div>
+                <div class="stat-label">Patterns in der Kill List</div>
+            </div>
+        </div>
+
+        <!-- Kill List Preview -->
+        <div class="kill-list-preview">
+            <div class="kill-list-header">
+                <h2>The Kill List</h2>
+                <p>20 Muster, die 2026 sofort nach KI klingen, inklusive Human-Alternativen, die wieder nach dir klingen.</p>
+            </div>
+
+            <div class="kill-item">
+                <div class="kill-icon">💀</div>
+                <div class="kill-content">
+                    <h4>1. Generic Opening Patterns</h4>
+                    <div class="kill-example">
+                        „In der heutigen schnelllebigen Welt…"<br>
+                        „Als [Rolle] habe ich gelernt…"
+                    </div>
+                    <div class="kill-why">
+                        <strong>Warum es tötet:</strong> Diese Einstiege klingen nach Vorlage. 
+                        Leser skippen, bevor du überhaupt Inhalt lieferst.
+                    </div>
+                    <div class="kill-fix">
+                        <strong>✅ Human Alternative:</strong> Starte mit einer konkreten Szene oder Beobachtung. 
+                        „Gestern 14:37 Uhr. Mein Kunde schickt mir…"
+                    </div>
+                </div>
+            </div>
+
+            <div class="kill-item">
+                <div class="kill-icon">💀</div>
+                <div class="kill-content">
+                    <h4>2. The Empathy-Trap</h4>
+                    <div class="kill-example">
+                        „Ich verstehe, dass…"<br>
+                        „Man könnte meinen…"
+                    </div>
+                    <div class="kill-why">
+                        <strong>Warum es tötet:</strong> Es wirkt wie eine künstliche Einleitung. 
+                        Du klingst wie ein Beobachter, nicht wie jemand mit echter Erfahrung.
+                    </div>
+                    <div class="kill-fix">
+                        <strong>✅ Human Alternative:</strong> Direkt rein, ohne Meta. 
+                        „Drei Calls, gleiche Frage: Warum antwortet niemand auf meine DMs?"
+                    </div>
+                </div>
+            </div>
+
+            <div class="kill-item">
+                <div class="kill-icon">💀</div>
+                <div class="kill-content">
+                    <h4>3. Listicle-Overload</h4>
+                    <div class="kill-example">
+                        „3 Wege, wie du…"<br>
+                        „Die 5 wichtigsten Learnings…"
+                    </div>
+                    <div class="kill-why">
+                        <strong>Warum es tötet:</strong> Das Format wirkt generisch, selbst wenn der Inhalt gut ist.
+                    </div>
+                    <div class="kill-fix">
+                        <strong>✅ Human Alternative:</strong> Narrative Progression. 
+                        „Erstes Learning war unbequem. Das zweite hat alles gedreht."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prompt Access Section -->
+        <div class="prompt-section">
+            <h2>Der Prompt</h2>
+            <div class="prompt-container">
+                <button class="copy-button" onclick="copyPrompt()">Kopieren</button>
+                <div class="prompt-box" id="promptBox">
+[Dein Prompt kommt hier rein – aktuell Platzhalter]
+
+Du kannst diesen Text später durch deinen finalen Prompt ersetzen.
+                </div>
+            </div>
+        </div>
+
+        <!-- Bridge Section -->
+        <div class="bridge-section">
+            <h2>Die 4 Levels</h2>
+            <div class="bridge-content">
+                <p>
+                    Du hast jetzt die Marker, die dich nach KI aussehen lassen.<br>
+                    <strong>Das ist Level 1.</strong>
+                </p>
+                <p>
+                    <strong>Level 2</strong> ist, ob dein Profil klar macht, wer du bist, wofür du stehst und warum man dir zuhören sollte.
+                </p>
+                <p>
+                    <strong>Level 3</strong> ist Reichweite plus Vertrauen bei den richtigen Leuten, über Content, der hängen bleibt.
+                </p>
+                <p>
+                    <strong>Level 4</strong> ist der nächste Schritt, der Sinn ergibt, Lead Magnet, DM oder kurzer Check, je nach Ziel.
+                </p>
+            </div>
+        </div>
+
+        <!-- Secondary CTA Section -->
+        <div class="secondary-cta">
+            <h2>LinkedIn-Audit anfragen</h2>
+            <p>
+                20 Min. LinkedIn-Audit: Wir identifizieren die kritischen Hebel in deinem Setup, 
+                damit dein System wieder planbar Ergebnisse liefert.
+            </p>
+            <a href="https://calendly.com/melchior-coaching/20min" target="_blank" class="cta-button">
+                LinkedIn-Audit anfragen →
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Built by Melchior Sorg | Revenue Architecture 2026</p>
+            <p>Kill List ist Schritt 1. Pipeline entsteht durch das System dahinter.</p>
+        </div>
+    </div>
+
+    <script>
+        // Copy prompt function
+        function copyPrompt() {
+            const promptBox = document.getElementById('promptBox');
+            const copyButton = document.querySelector('.copy-button');
+            const text = promptBox.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                copyButton.textContent = '✓ Kopiert!';
+                copyButton.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyButton.textContent = 'Kopieren';
+                    copyButton.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Copy failed:', err);
+                copyButton.textContent = 'Fehler';
+            });
+        }
+
+        // Smooth scroll animation on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.kill-list-preview, .prompt-section, .bridge-section, .secondary-cta');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(30px)';
+                section.style.transition = 'all 0.6s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
